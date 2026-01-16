@@ -22,42 +22,65 @@ def generate_pdf():
 
     pdf.chapter_title('1. Introduction')
     pdf.chapter_body(
-        "This project is an Advanced URL Shortener Web Application built using Flask and SQLAlchemy. "
-        "It allows users to create accounts, login, and manage their shortened links with a personalized history dashboard."
+        "The Advanced URL Shortener Web Application is a comprehensive full-stack solution designed to provide users with a secure and efficient way to manage long URLs. "
+        "Beyond simple shortening, this application prioritizes user data persistence through a robust authentication system, allowing users to track their link history over time."
     )
 
-    pdf.chapter_title('2. Approach')
+    pdf.chapter_title('2. Technical Architecture')
     pdf.chapter_body(
-        "- Planning: Defined the database schema and application flow to meet all user requirements, including authentication constraints.\n"
-        "- Environment Setup: Configured a Flask environment with necessary extensions like Flask-SQLAlchemy and Flask-Login.\n"
-        "- Database Design: Created a relational model where URLs are linked to users. The short codes are generated randomly and checked for uniqueness.\n"
-        "- Logic Implementation: Implemented strict validation for usernames (5-9 characters) and integrated URL validation.\n"
-        "- Frontend Design: Focused on a premium User Experience (UX) using a Dark Mode aesthetic with glassmorphism components."
+        "The application follows a standard Model-View-Controller (MVC) architecture pattern:\n"
+        "- Model: Handled by SQLAlchemy, defining the structure of the User and URL tables in a SQLite database.\n"
+        "- View: Implemented using Jinja2 templates, rendering dynamic HTML with professional styling.\n"
+        "- Controller: The Flask application routes handle top-level logic, including form processing, authentication checks, and redirection."
     )
 
-    pdf.chapter_title('3. Technology Stack')
+    pdf.chapter_title('3. Implementation Approach')
+    pdf.chapter_title('3.1 Authentication & Security')
     pdf.chapter_body(
-        "- Frontend: HTML5, CSS3 (Custom), Bootstrap 5.\n"
-        "- Backend: Python (Flask).\n"
-        "- ORM: SQLAlchemy.\n"
-        "- Database: SQLite.\n"
-        "- Validation: validators library."
+        "User security was a primary focus. I implemented:\n"
+        "- Input Validation: Usernames are strictly limited to 5-9 characters. Any violation triggers a user-friendly error message.\n"
+        "- Uniqueness Constraints: The database enforces unique usernames to prevent account collision.\n"
+        "- Session Management: Powered by Flask-Login, ensuring that only authenticated users can access the dashboard and their private history."
     )
 
-    pdf.chapter_title('4. Challenges & Solutions')
+    pdf.chapter_title('3.2 URL Shortening Logic')
     pdf.chapter_body(
-        "- Dependency Management: Encountered a missing library issue during startup, which was quickly resolved by auditing requirements.\n"
-        "- Aesthetics: Ensured the application looks professional and is not just a basic implementation, using high-quality fonts and gradients."
+        "The core engine uses a random string generator to create 6-character unique codes. To ensure reliability:\n"
+        "- Collision Prevention: Every generated code is checked against the database before assignment.\n"
+        "- Validation: The validators library ensures that only properly formatted URLs (starting with http/https) are accepted for shortening."
     )
 
-    pdf.chapter_title('5. Conclusion')
+    pdf.chapter_title('3.3 Database Schema Design')
     pdf.chapter_body(
-        "The application meets all the objectives specified in the project guidelines. "
-        "It provides a secure, easy-to-use, and visually appealing solution for link management."
+        "The relational schema consists of two main entities:\n"
+        "- User Table: Stores id, username, and password.\n"
+        "- URL Table: Stores id, original_url, short_url, created_at, and a user_id foreign key.\n"
+        "This structure ensures transactional integrity—deleting a user could cascade to their URLs, and every URL is always associated with its creator."
+    )
+
+    pdf.chapter_title('4. UI/UX Design Philosophy')
+    pdf.chapter_body(
+        "The front-end was crafted to deliver a Premium feel:\n"
+        "- Glassmorphism: Using transparent backgrounds and blur filters for a modern aesthetic.\n"
+        "- Responsive Layout: Utilizing Bootstrap’s grid system for cross-device compatibility.\n"
+        "- User Feedback: Flash messages provide instant feedback on validation status.\n"
+        "- Animations: Subtle CSS transitions added to components to create a living interface."
+    )
+
+    pdf.chapter_title('5. Challenges and Solutions')
+    pdf.chapter_body(
+        "- Handling Redirection Paths: Managed dynamic routing so that short URLs don't conflict with application routes.\n"
+        "- Dependency Management: Ensured all libraries work harmoniously within the Flask environment."
+    )
+
+    pdf.chapter_title('6. Conclusion')
+    pdf.chapter_body(
+        "The project successfully delivers an advanced, secure, and visually stunning URL shortener. "
+        "It demonstrates the effective use of a modern Python web stack to solve a common utility problem while maintaining high standards for user experience."
     )
 
     pdf.output('report.pdf')
-    print("report.pdf successfully generated!")
+    print("report.pdf successfully generated with detailed content!")
 
 if __name__ == "__main__":
     generate_pdf()
