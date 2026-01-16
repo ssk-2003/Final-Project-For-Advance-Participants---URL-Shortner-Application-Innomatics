@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Shorten Your Links</h1>
+        <p class="lead text-secondary">Simplified link management for your professional needs.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="glass-container p-5 mb-5 rounded-5 border border-white border-opacity-10 shadow-lg">
+            <form action="{{ url_for('shorten') }}" method="POST">
+                <div class="input-group input-group-lg">
+                    <input type="url" name="original_url"
+                        class="form-control bg-dark text-white border-0 ps-4 rounded-start-pill"
+                        placeholder="Paste your long URL here..." required>
+                    <button type="submit" class="btn btn-primary px-4 rounded-end-pill">Shorten URL</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="history-section">
+            <h3 class="mb-4">Recent URLs</h3>
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Original Link</th>
+                            <th>Short Link</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if urls %}
+                        {% for url in urls %}
+                        <tr class="animate-row">
+                            <td class="text-truncate" style="max-width: 300px;">
+                                <a href="{{ url.original_url }}" target="_blank"
+                                    class="text-secondary text-decoration-none">{{ url.original_url }}</a>
+                            </td>
+                            <td>
+                                <span class="text-info fw-bold">{{ request.host_url }}{{ url.short_url }}</span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-info rounded-pill px-3"
+                                    onclick="copyToClipboard('{{ request.host_url }}{{ url.short_url }}')">
+                                    Copy
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="3" class="text-center text-secondary py-4">No URLs yet. Start shortening!</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast for copy notification -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="copyToast" class="toast bg-primary text-white" role="alert">
+        <div class="toast-body">
+            Link copied to clipboard!
+        </div>
+    </div>
+</div>
+{% endblock %}
