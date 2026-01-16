@@ -55,7 +55,7 @@ def generate_pdf():
         "The relational schema consists of two main entities:\n"
         "- User Table: Stores id, username, and password.\n"
         "- URL Table: Stores id, original_url, short_url, created_at, and a user_id foreign key.\n"
-        "This structure ensures transactional integrity—deleting a user could cascade to their URLs, and every URL is always associated with its creator."
+        "This structure ensures transactional integrity - deleting a user could cascade to their URLs, and every URL is always associated with its creator."
     )
 
     pdf.chapter_title('4. UI/UX Design Philosophy')
